@@ -1,10 +1,13 @@
 [CmdletBinding()]
 param(
-    [string]$OutputRoot = (Join-Path (Split-Path -Parent $PSScriptRoot) '02.dist'),
+    [string]$OutputRoot,
     [switch]$SkipBuild
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+if (!$OutputRoot) {
+    $OutputRoot = Join-Path (Split-Path -Parent $PSScriptRoot) '02.dist'
+}
 $vswhere = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft Visual Studio\Installer\vswhere.exe'
 $vs = & $vswhere -latest -products '*' -version '[17.0,18.0)' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
 if (!$vs) { throw 'VS 2022 C++ tools are required.' }
@@ -43,6 +46,7 @@ foreach ($file in 'Qt5Core.dll','Qt5Gui.dll','Qt5Widgets.dll','Qt5Network.dll','
 }
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot '01.proj-dev-docs\docs\USER_GUIDE.md') -Destination (Join-Path $dest 'README.txt')
 @("Version $version","Commit $revision","Qt 5.15.2 MSVC x64") | Set-Content -LiteralPath (Join-Path $dest 'version.txt') -Encoding ASCII
+@('[Paths]', 'Prefix=.', 'Plugins=.') | Set-Content -LiteralPath (Join-Path $dest 'qt.conf') -Encoding ASCII
 
 # Run the packaged program without Qt SDK, user profiles or hardware endpoints.
 $oldPath = $env:PATH

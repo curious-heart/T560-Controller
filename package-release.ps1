@@ -59,8 +59,14 @@ try {
     if (!$proc.WaitForExit(15000)) { $proc.Kill(); throw 'Smoke test timeout.' }
     if ($proc.ExitCode -ne 0) { throw "Smoke test failed: $($proc.ExitCode)" }
 } finally { $env:PATH = $oldPath }
+function Get-ReleaseDigest([string]$FilePath) {
+    $algorithm = [System.Security.Cryptography.SHA256]::Create()
+    $stream = [IO.File]::OpenRead($FilePath)
+    try { return [BitConverter]::ToString($algorithm.ComputeHash($stream)).Replace('-', '') }
+    finally { $stream.Dispose(); $algorithm.Dispose() }
+}
 $hashes = Get-ChildItem -LiteralPath $dest -File -Recurse | Sort-Object FullName | ForEach-Object {
-    '{0}  {1}' -f (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash,$_.FullName.Substring($dest.Length+1)
+    '{0}  {1}' -f (Get-ReleaseDigest $_.FullName),$_.FullName.Substring($dest.Length+1)
 }
 $hashes | Set-Content -LiteralPath (Join-Path $dest 'SHA256SUMS.txt') -Encoding ASCII
 Add-Type -AssemblyName System.IO.Compression.FileSystem

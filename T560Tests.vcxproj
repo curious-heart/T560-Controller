@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{35FD42F5-0D73-4F3D-8482-028644CA927E}</ProjectGuid>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="T560.props" />
+  <ItemDefinitionGroup>
+    <Link><SubSystem>Console</SubSystem><AdditionalDependencies>Qt5Test$(Qd).lib;%(AdditionalDependencies)</AdditionalDependencies></Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="tests\test.cpp" />
+    <ClInclude Include="src\model.h" />
+    <ClCompile Include="src\model.cpp" />
+    <ClInclude Include="src\session.h" />
+    <ClCompile Include="src\session.cpp" />
+    <ClInclude Include="src\simulator.h" />
+    <ClCompile Include="src\simulator.cpp" />
+    <ClInclude Include="src\scope.h" />
+    <ClCompile Include="src\scope.cpp" />
+    <ClInclude Include="src\panel.h" />
+    <ClCompile Include="src\panel.cpp" />
+    <ClInclude Include="src\window.h" />
+    <ClCompile Include="src\window.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

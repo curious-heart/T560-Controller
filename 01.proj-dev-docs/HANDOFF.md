@@ -1,6 +1,6 @@
 # 会话接续
 
-阶段 0：远端空仓库，main 已初始化。先提交开发文档，随后实现 tasks/001-initial。尚无代码或实机验证。用 git log -3 --oneline 和 git status --short --branch 核对实际进度，未提交文件也需检查。
+阶段 2：建库基线 5d6969c 已推送。已实现首版源码、VS 解决方案、模拟与 TCP 回环测试、部署脚本和用户手册。Debug 和 Release x64 已通过构建及自动测试。接下来从干净提交执行发布、验证 ZIP 和运行时，更新 RESULT.md 并核对远端。测试使用 Windows Qt 插件和临时设置，避免 Qt 5.15.2 offscreen 插件在无字体时无法显示确认框。
 
 ## 可直接发送的接续提示
 

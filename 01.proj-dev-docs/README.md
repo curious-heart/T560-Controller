@@ -1,5 +1,7 @@
 # T560 开发文档
 
+使用软件请先看 [操作说明](docs/USER_GUIDE.md)。
+
 先读 [工作指令](AI_AGENT_GUIDE.md)、[上下文](agent-guidance/project-context.md)、[用户约束](agent-guidance/user-constraints.md)、[接续记录](HANDOFF.md)。[路线图](ROADMAP.md) 区分计划和已交付内容。
 
 | 工作 | 参考 |

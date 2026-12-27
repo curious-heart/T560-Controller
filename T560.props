@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <QtRoot>$(Qt5152PathBin)\..</QtRoot>
+    <Qd Condition="'$(Configuration)'=='Debug'">d</Qd>
+    <OutDir>$(ProjectDir)build\$(Configuration)\</OutDir>
+    <IntDir>$(OutDir)obj\$(ProjectName)\</IntDir>
+    <LocalDebuggerEnvironment>PATH=$(Qt5152PathBin);$(PATH)</LocalDebuggerEnvironment>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="src\device_bar.ui" />
+  </ItemGroup>
+  <Target Name="BuildDeviceBar" BeforeTargets="ClCompile" Inputs="$(ProjectDir)src\device_bar.ui" Outputs="$(IntDir)ui_device_bar.h">
+    <MakeDir Directories="$(IntDir)" />
+    <Exec Command="&quot;$(Qt5152PathBin)\uic.exe&quot; &quot;$(ProjectDir)src\device_bar.ui&quot; -o &quot;$(IntDir)ui_device_bar.h&quot;" />
+  </Target>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <WarningLevel>Level3</WarningLevel>
+      <AdditionalOptions>/utf-8 /Zc:__cplusplus /permissive- /I"$(IntDir)." %(AdditionalOptions)</AdditionalOptions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>NOMINMAX;UNICODE;_UNICODE;QT_WIDGETS_LIB;QT_GUI_LIB;QT_CORE_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Configuration)'=='Release'">QT_NO_DEBUG;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(QtRoot)\include;$(QtRoot)\include\QtWidgets;$(QtRoot)\include\QtGui;$(QtRoot)\include\QtCore;$(QtRoot)\include\QtNetwork;$(QtRoot)\include\QtSerialPort;$(QtRoot)\include\QtTest;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(QtRoot)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>Qt5Widgets$(Qd).lib;Qt5Gui$(Qd).lib;Qt5Core$(Qd).lib;Qt5Network$(Qd).lib;Qt5SerialPort$(Qd).lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>

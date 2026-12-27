@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DeviceBar</class>
+ <widget class="QFrame" name="strip">
+  <layout class="QHBoxLayout" name="tools">
+   <property name="leftMargin"><number>16</number></property>
+   <property name="topMargin"><number>10</number></property>
+   <property name="rightMargin"><number>16</number></property>
+   <property name="bottomMargin"><number>10</number></property>
+   <item><widget class="QPushButton" name="toggleList"><property name="text"><string>设备列表</string></property></widget></item>
+   <item><widget class="QLabel" name="brand"><property name="text"><string>T560   /   Controller</string></property></widget></item>
+   <item><spacer name="space"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+   <item><widget class="QLabel" name="onlineCount"><property name="text"><string>在线 0 / 0</string></property></widget></item>
+   <item><widget class="QPushButton" name="openAll"><property name="text"><string>全部连接</string></property></widget></item>
+   <item><widget class="QPushButton" name="closeAll"><property name="text"><string>全部断开</string></property></widget></item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
